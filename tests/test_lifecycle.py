@@ -135,11 +135,12 @@ def test_fixture_cache_roundtrip(db):
     assert db.load_fixtures("other", timedelta(hours=1), NOW) is None
 
 
-def test_requests_used_since_ignores_mock(db):
+def test_requests_used_since_keeps_mock_apart(db):
     for mock, used in [(False, 5), (True, 7), (False, 3)]:
         rec = db.start_scan("test", NOW, mock=mock)
         db.finish_scan(rec.id, NOW, "ok", requests_used=used)
     assert db.requests_used_since("test", NOW - timedelta(days=1)) == 8
+    assert db.requests_used_since("test", NOW - timedelta(days=1), mock=True) == 7
     assert db.requests_used_since("test", NOW + timedelta(days=1)) == 0
 
 

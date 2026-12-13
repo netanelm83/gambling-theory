@@ -120,11 +120,11 @@ class Database:
                  arbs_found, notes, scan_id),
             )
 
-    def requests_used_since(self, provider: str, since: datetime, include_mock: bool = False) -> int:
-        sql = "SELECT COALESCE(SUM(requests_used), 0) AS n FROM scans WHERE provider = ? AND started_at >= ?"
-        if not include_mock:
-            sql += " AND mock = 0"
-        return self.conn.execute(sql, (provider, to_iso(since))).fetchone()["n"]
+    def requests_used_since(self, provider: str, since: datetime, mock: bool = False) -> int:
+        """Quota requests counted locally since ``since``. Mock and live scans are kept apart."""
+        sql = """SELECT COALESCE(SUM(requests_used), 0) AS n FROM scans
+                 WHERE provider = ? AND started_at >= ? AND mock = ?"""
+        return self.conn.execute(sql, (provider, to_iso(since), int(mock))).fetchone()["n"]
 
     def last_quota_remaining(self, provider: str, since: datetime) -> int | None:
         row = self.conn.execute(
