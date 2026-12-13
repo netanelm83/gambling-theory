@@ -121,6 +121,25 @@ def _print_summary(s: scanner.ScanSummary, mock: bool) -> None:
             typer.secho(line, fg="red" if opp.suspicious else None)
 
 
+# ------------------------------------------------------------------------- report
+
+
+@app.command()
+def report(
+    days: Annotated[int, typer.Option(help="Look back this many days")] = 30,
+    mock: Annotated[bool, typer.Option("--mock", help="Report on the mock database")] = False,
+    db: Annotated[Optional[Path], typer.Option()] = None,
+    out: Annotated[Optional[Path], typer.Option(help="Output folder (default from config)")] = None,
+) -> None:
+    """Write reports/report-YYYY-MM-DD.md with PNG charts."""
+    from .report import generate
+
+    settings = _settings()
+    with Database(_db_path(settings, mock, db)) as database:
+        path = generate(database, settings, days, utcnow(), out_dir=out, mock=mock)
+    typer.echo(f"report written: {path}")
+
+
 # -------------------------------------------------------------------------- quota
 
 
