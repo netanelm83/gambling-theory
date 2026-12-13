@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arbscanner"
+version = "0.1.0"
+description = "Research tool: detects and records sports betting arbitrage in aggregated odds data. Never places bets."
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.27,<1",
+    "pydantic>=2.7,<3",
+    "pyyaml>=6,<7",
+    "matplotlib>=3.8,<4",
+    "typer>=0.12,<1",
+    "python-dotenv>=1,<2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10"]
+
+[project.scripts]
+arb = "arbscanner.cli:app"
+
+[tool.setuptools.packages.find]
+include = ["arbscanner*"]
+
+[tool.setuptools.package-data]
+arbscanner = ["*.sql", "providers/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

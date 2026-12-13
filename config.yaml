@@ -1,0 +1,87 @@
+# Arbitrage scanner configuration. Secrets (API keys, Telegram) go in env / .env, never here.
+# All *_pct values are percents: 1.5 means 1.5 %.
+
+engine:
+  min_profit_pct: 0.2          # below this an arb is ignored
+  suspicious_profit_pct: 6.0   # above this it is stored with suspicious = true
+  max_quote_age_minutes: 10
+  require_distinct_bookmakers: false
+  bankroll: 1000               # stake split is computed for this total
+  stake_rounding_unit: 1       # also report stakes rounded to this unit (e.g. 1 or 5)
+  # Commission on net winnings, as a fraction. Exchanges mostly.
+  commissions:
+    betfair-ex: 0.05
+    smarkets: 0.02
+    matchbook: 0.015
+    betdaq: 0.02
+  bookmaker_allow: []          # empty = all bookmakers
+  bookmaker_deny: []
+
+quota:
+  reserve_pct: 10              # never spend the last 10 % of a monthly budget
+  providers:
+    oddspapi:
+      monthly_budget: 250
+      reset_day: 1             # free plan resets 00:00 UTC on the 1st
+    theoddsapi:
+      monthly_budget: 500
+      reset_day: 1
+
+# Scan slots. Keep in sync with the cron lines in .github/workflows/scan.yml:
+# the quota manager divides the remaining budget by the slots left before the reset.
+schedule:
+  - days: [sat, sun]
+    time_utc: "10:30"          # 12:30 Israel winter (UTC+2), 13:30 summer (UTC+3)
+  - days: [sat, sun]
+    time_utc: "15:30"          # 17:30 Israel winter, 18:30 summer
+  - days: [wed]
+    time_utc: "17:00"          # 19:00 Israel winter, 20:00 summer (Champions League nights)
+
+providers:
+  oddspapi:
+    enabled: true
+    # per_fixture: 1 discovery call + 1 call per fixture, every bookmaker on the event.
+    # per_bookmaker: 1 call per bookmaker in `bookmakers`, up to 5 leagues per call.
+    strategy: per_fixture
+    fixtures_window_hours: 47
+    fixture_cache_hours: 12
+    max_fixtures_per_scan: null
+    # Priority order: when the budget is short, fixtures of earlier leagues win.
+    # IDs are OddsPapi tournamentIds (check with GET /v4/tournaments?sportId=10).
+    leagues:
+      - {name: Premier League, sport: soccer, sport_id: 10, tournament_id: 17}
+      - {name: UEFA Champions League, sport: soccer, sport_id: 10, tournament_id: 7}
+      - {name: LaLiga, sport: soccer, sport_id: 10, tournament_id: 8}
+      - {name: Serie A, sport: soccer, sport_id: 10, tournament_id: 23}
+      - {name: Bundesliga, sport: soccer, sport_id: 10, tournament_id: 35}
+      - {name: Ligue 1, sport: soccer, sport_id: 10, tournament_id: 34}
+    bookmakers: [pinnacle+30, bet365, betfair-ex, 1xbet, unibet, williamhill, bwin, betway, marathonbet, sbobet]
+
+  theoddsapi:
+    enabled: false             # turn on once THE_ODDS_API_KEY is set
+    regions: [eu, uk]          # cost per call = regions x markets = 4 credits
+    markets: [h2h, totals]
+    leagues:
+      - {name: Premier League, sport: soccer, sport_key: soccer_epl}
+      - {name: UEFA Champions League, sport: soccer, sport_key: soccer_uefa_champs_league}
+      - {name: LaLiga, sport: soccer, sport_key: soccer_spain_la_liga}
+      - {name: Serie A, sport: soccer, sport_key: soccer_italy_serie_a}
+      - {name: Bundesliga, sport: soccer, sport_key: soccer_germany_bundesliga}
+
+storage:
+  db_path: data/arbs.db
+  store_odds_snapshots: false  # every quote of every scan; can get large
+
+alerts:
+  telegram_enabled: false
+  alert_min_profit_pct: 1.0
+  alert_bankroll: 1000
+
+report:
+  output_dir: reports
+  flat_stake: 1000
+
+http:
+  timeout_seconds: 20
+  max_retries: 3
+  user_agent: arbscanner-research/0.1
