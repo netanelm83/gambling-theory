@@ -1,0 +1,211 @@
+[
+ {
+  "id": "toa-epl-1",
+  "sport_key": "soccer_epl",
+  "sport_title": "EPL",
+  "commence_time": "{{now+6h}}",
+  "home_team": "Liverpool",
+  "away_team": "Everton",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "title": "Pinnacle",
+    "last_update": "{{now-3m}}",
+    "markets": [
+     {
+      "key": "h2h",
+      "last_update": "{{now-3m}}",
+      "outcomes": [
+       {
+        "name": "Liverpool",
+        "price": 1.45
+       },
+       {
+        "name": "Everton",
+        "price": 7.2
+       },
+       {
+        "name": "Draw",
+        "price": 4.6
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "last_update": "{{now-3m}}",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.9,
+        "point": 2.5
+       },
+       {
+        "name": "Under",
+        "price": 1.98,
+        "point": 2.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "betfair_ex_eu",
+    "title": "Betfair",
+    "last_update": "{{now-3m}}",
+    "markets": [
+     {
+      "key": "h2h",
+      "last_update": "{{now-3m}}",
+      "outcomes": [
+       {
+        "name": "Liverpool",
+        "price": 1.47
+       },
+       {
+        "name": "Everton",
+        "price": 7.6
+       },
+       {
+        "name": "Draw",
+        "price": 4.8
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "last_update": "{{now-3m}}",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 2.12,
+        "point": 2.5
+       },
+       {
+        "name": "Under",
+        "price": 1.88,
+        "point": 2.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "marathonbet",
+    "title": "Marathon Bet",
+    "last_update": "{{now-3m}}",
+    "markets": [
+     {
+      "key": "h2h",
+      "last_update": "{{now-3m}}",
+      "outcomes": [
+       {
+        "name": "Liverpool",
+        "price": 1.44
+       },
+       {
+        "name": "Everton",
+        "price": 7.0
+       },
+       {
+        "name": "Draw",
+        "price": 4.5
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "last_update": "{{now-3m}}",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.85,
+        "point": 2.5
+       },
+       {
+        "name": "Under",
+        "price": 2.06,
+        "point": 2.5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "williamhill",
+    "title": "William Hill",
+    "last_update": "{{now-3m}}",
+    "markets": [
+     {
+      "key": "h2h",
+      "last_update": "{{now-3m}}",
+      "outcomes": [
+       {
+        "name": "Liverpool",
+        "price": 1.44
+       },
+       {
+        "name": "Everton",
+        "price": 6.5
+       },
+       {
+        "name": "Draw",
+        "price": 4.5
+       }
+      ]
+     },
+     {
+      "key": "totals",
+      "last_update": "{{now-3m}}",
+      "outcomes": [
+       {
+        "name": "Over",
+        "price": 1.88,
+        "point": 2.5
+       },
+       {
+        "name": "Under",
+        "price": 1.95,
+        "point": 2.5
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "toa-epl-0",
+  "sport_key": "soccer_epl",
+  "sport_title": "EPL",
+  "commence_time": "{{now-30m}}",
+  "home_team": "Spurs",
+  "away_team": "Wolves",
+  "bookmakers": [
+   {
+    "key": "pinnacle",
+    "title": "Pinnacle",
+    "last_update": "{{now-3m}}",
+    "markets": [
+     {
+      "key": "h2h",
+      "last_update": "{{now-3m}}",
+      "outcomes": [
+       {
+        "name": "Spurs",
+        "price": 3.0
+       },
+       {
+        "name": "Wolves",
+        "price": 3.0
+       },
+       {
+        "name": "Draw",
+        "price": 3.0
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

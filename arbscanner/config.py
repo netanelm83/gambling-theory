@@ -114,6 +114,8 @@ class TheOddsApiSettings(BaseModel):
     regions: list[str] = Field(default_factory=lambda: ["eu", "uk"])
     markets: list[str] = Field(default_factory=lambda: ["h2h", "totals"])
     leagues: list[TheOddsApiLeague] = Field(default_factory=list)
+    #: Provider bookmaker key -> our slug, so commissions and reports line up with OddsPapi.
+    bookmaker_aliases: dict[str, str] = Field(default_factory=dict)
 
     @property
     def cost_per_call(self) -> int:

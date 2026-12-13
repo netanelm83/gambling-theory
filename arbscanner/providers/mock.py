@@ -101,13 +101,15 @@ class TheOddsApiMock(MockServer):
         params = request.url.params
         if not params.get("apiKey"):
             return _json(401, {"message": "API key is missing"})
+        quota_headers = {"x-requests-remaining": str(self.remaining), "x-requests-used": str(self.used)}
+        if request.url.path.rstrip("/") == "/v4/sports":  # free
+            return _json(200, [], quota_headers)
         m = re.fullmatch(r"/v4/sports/([^/]+)/odds/?", request.url.path)
         if not m:
             return _json(404, {"message": "not found"})
         cost = len(params.get("regions", "").split(",")) * len(params.get("markets", "").split(","))
         if self.remaining < cost:
-            return _json(429, {"message": "Usage quota has been reached"},
-                         {"x-requests-remaining": str(self.remaining), "x-requests-used": str(self.used)})
+            return _json(429, {"message": "Usage quota has been reached"}, quota_headers)
         self.remaining -= cost
         self.used += cost
         f = self.dir / f"odds_{_safe(m.group(1))}.json"
@@ -124,5 +126,6 @@ def oddspapi_mock(fixtures_dir: Path | None = None, now: Callable[[], datetime] 
     return OddsPapiMock((fixtures_dir or DEFAULT_FIXTURES_DIR) / "oddspapi", now)
 
 
-def theoddsapi_mock(fixtures_dir: Path | None = None, now: Callable[[], datetime] = utcnow) -> TheOddsApiMock:
-    return TheOddsApiMock((fixtures_dir or DEFAULT_FIXTURES_DIR) / "theoddsapi", now)
+def theoddsapi_mock(fixtures_dir: Path | None = None, now: Callable[[], datetime] = utcnow,
+                    remaining: int = 500) -> TheOddsApiMock:
+    return TheOddsApiMock((fixtures_dir or DEFAULT_FIXTURES_DIR) / "theoddsapi", now, remaining)

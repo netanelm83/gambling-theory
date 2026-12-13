@@ -67,6 +67,16 @@ providers:
       - {name: LaLiga, sport: soccer, sport_key: soccer_spain_la_liga}
       - {name: Serie A, sport: soccer, sport_key: soccer_italy_serie_a}
       - {name: Bundesliga, sport: soccer, sport_key: soccer_germany_bundesliga}
+    # The Odds API bookmaker keys -> the slugs used elsewhere (commissions, reports).
+    bookmaker_aliases:
+      betfair_ex_eu: betfair-ex
+      betfair_ex_uk: betfair-ex
+      onexbet: 1xbet
+      unibet_eu: unibet
+      unibet_uk: unibet
+      williamhill: williamhill
+      marathonbet: marathonbet
+      pinnacle: pinnacle
 
 storage:
   db_path: data/arbs.db

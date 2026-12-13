@@ -1,4 +1,4 @@
-"""Generate the OddsPapi mock fixtures in tests/fixtures/oddspapi/.
+"""Generate the mock fixtures in tests/fixtures/oddspapi/ and tests/fixtures/theoddsapi/.
 
 The shapes follow the documented v4 responses. Times use {{now±...}} placeholders that
 the mock server fills in when serving, so the fixtures never go stale.
@@ -13,6 +13,12 @@ What the data contains, on purpose:
   F5 Serie A               kicks off in 30 h: outside the 24 h scan horizon.
   F6 Bundesliga            hasOdds false, no bookmakers.
 
+The Odds API (soccer_epl, soccer_spain_la_liga):
+  Liverpool v Everton      totals 2.5 arbitrage (2.12 over at betfair_ex_eu, 2.06 under at
+                           marathonbet): 4.5 % raw, ~3.1 % after betfair's 5 % commission.
+  Girona v Valencia        no arbitrage; one bookmaker misses the draw.
+  A match that already started (must be ignored).
+
 Run:  python scripts/gen_mock_fixtures.py
 """
 
@@ -22,6 +28,47 @@ import json
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parents[1] / "tests" / "fixtures" / "oddspapi"
+OUT_TOA = OUT.parent / "theoddsapi"
+
+
+def toa_book(key, title, h2h=None, totals=None, updated="{{now-3m}}"):
+    markets = []
+    if h2h:
+        markets.append({"key": "h2h", "last_update": updated,
+                        "outcomes": [{"name": n, "price": p} for n, p in h2h]})
+    if totals:
+        point, over, under = totals
+        markets.append({"key": "totals", "last_update": updated,
+                        "outcomes": [{"name": "Over", "price": over, "point": point},
+                                     {"name": "Under", "price": under, "point": point}]})
+    return {"key": key, "title": title, "last_update": updated, "markets": markets}
+
+
+def toa_event(eid, key, title, home, away, start, books):
+    return {"id": eid, "sport_key": key, "sport_title": title, "commence_time": start,
+            "home_team": home, "away_team": away, "bookmakers": books}
+
+
+TOA = {
+    "soccer_epl": [
+        toa_event("toa-epl-1", "soccer_epl", "EPL", "Liverpool", "Everton", "{{now+6h}}", [
+            toa_book("pinnacle", "Pinnacle", [("Liverpool", 1.45), ("Everton", 7.2), ("Draw", 4.6)], (2.5, 1.90, 1.98)),
+            toa_book("betfair_ex_eu", "Betfair", [("Liverpool", 1.47), ("Everton", 7.6), ("Draw", 4.8)], (2.5, 2.12, 1.88)),
+            toa_book("marathonbet", "Marathon Bet", [("Liverpool", 1.44), ("Everton", 7.0), ("Draw", 4.5)], (2.5, 1.85, 2.06)),
+            toa_book("williamhill", "William Hill", [("Liverpool", 1.44), ("Everton", 6.5), ("Draw", 4.5)], (2.5, 1.88, 1.95)),
+        ]),
+        toa_event("toa-epl-0", "soccer_epl", "EPL", "Spurs", "Wolves", "{{now-30m}}", [
+            toa_book("pinnacle", "Pinnacle", [("Spurs", 3.0), ("Wolves", 3.0), ("Draw", 3.0)]),
+        ]),
+    ],
+    "soccer_spain_la_liga": [
+        toa_event("toa-liga-1", "soccer_spain_la_liga", "La Liga", "Girona", "Valencia", "{{now+26h}}", [
+            toa_book("pinnacle", "Pinnacle", [("Girona", 2.05), ("Valencia", 3.9), ("Draw", 3.5)], (2.5, 1.95, 1.93)),
+            toa_book("unibet_eu", "Unibet", [("Girona", 2.10), ("Valencia", 3.7), ("Draw", 3.4)], (2.5, 1.90, 1.92)),
+            toa_book("onexbet", "1xBet", [("Girona", 2.12), ("Valencia", 3.95)]),  # no draw price
+        ]),
+    ],
+}
 
 MARKETS = [
     {"marketId": 101, "marketLength": 3, "marketName": "Full Time Result", "playerProp": False, "sportId": 10,
@@ -149,7 +196,10 @@ def main() -> None:
     for slug, fixtures in by_book.items():
         safe = "".join(c if c.isalnum() or c in "_.-" else "_" for c in slug)
         write(f"obt_{safe}.json", fixtures)
-    print(f"wrote fixtures to {OUT}")
+    OUT_TOA.mkdir(parents=True, exist_ok=True)
+    for key, events in TOA.items():
+        (OUT_TOA / f"odds_{key}.json").write_text(json.dumps(events, indent=1) + "\n", encoding="utf-8")
+    print(f"wrote fixtures to {OUT} and {OUT_TOA}")
 
 
 if __name__ == "__main__":
