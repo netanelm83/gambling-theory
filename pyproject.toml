@@ -26,7 +26,7 @@ arb = "arbscanner.cli:app"
 include = ["arbscanner*"]
 
 [tool.setuptools.package-data]
-arbscanner = ["*.sql", "providers/*.json"]
+arbscanner = ["migrations/*.sql"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
