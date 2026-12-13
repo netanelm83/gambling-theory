@@ -1,0 +1,190 @@
+[
+ {
+  "marketId": 101,
+  "marketLength": 3,
+  "marketName": "Full Time Result",
+  "playerProp": false,
+  "sportId": 10,
+  "handicap": 0,
+  "period": "fulltime",
+  "marketType": "1x2",
+  "outcomes": [
+   {
+    "outcomeId": 101,
+    "outcomeName": "1"
+   },
+   {
+    "outcomeId": 102,
+    "outcomeName": "X"
+   },
+   {
+    "outcomeId": 103,
+    "outcomeName": "2"
+   }
+  ]
+ },
+ {
+  "marketId": 10106,
+  "marketLength": 3,
+  "marketName": "1st Half Result",
+  "playerProp": false,
+  "sportId": 10,
+  "handicap": 0,
+  "period": "p1",
+  "marketType": "1x2",
+  "outcomes": [
+   {
+    "outcomeId": 10106,
+    "outcomeName": "1"
+   },
+   {
+    "outcomeId": 10107,
+    "outcomeName": "X"
+   },
+   {
+    "outcomeId": 10108,
+    "outcomeName": "2"
+   }
+  ]
+ },
+ {
+  "marketId": 104,
+  "marketLength": 2,
+  "marketName": "Both Teams To Score",
+  "playerProp": false,
+  "sportId": 10,
+  "handicap": 0,
+  "period": "fulltime",
+  "marketType": "totals",
+  "outcomes": [
+   {
+    "outcomeId": 104,
+    "outcomeName": "Yes"
+   },
+   {
+    "outcomeId": 105,
+    "outcomeName": "No"
+   }
+  ]
+ },
+ {
+  "marketId": 106,
+  "marketLength": 2,
+  "marketName": "Over Under Full Time",
+  "playerProp": false,
+  "sportId": 10,
+  "handicap": 0.5,
+  "period": "fulltime",
+  "marketType": "totals",
+  "outcomes": [
+   {
+    "outcomeId": 106,
+    "outcomeName": "Over"
+   },
+   {
+    "outcomeId": 107,
+    "outcomeName": "Under"
+   }
+  ]
+ },
+ {
+  "marketId": 108,
+  "marketLength": 2,
+  "marketName": "Over Under Full Time",
+  "playerProp": false,
+  "sportId": 10,
+  "handicap": 1.5,
+  "period": "fulltime",
+  "marketType": "totals",
+  "outcomes": [
+   {
+    "outcomeId": 108,
+    "outcomeName": "Over"
+   },
+   {
+    "outcomeId": 109,
+    "outcomeName": "Under"
+   }
+  ]
+ },
+ {
+  "marketId": 1010,
+  "marketLength": 2,
+  "marketName": "Over Under Full Time",
+  "playerProp": false,
+  "sportId": 10,
+  "handicap": 2.5,
+  "period": "fulltime",
+  "marketType": "totals",
+  "outcomes": [
+   {
+    "outcomeId": 1010,
+    "outcomeName": "Over"
+   },
+   {
+    "outcomeId": 1011,
+    "outcomeName": "Under"
+   }
+  ]
+ },
+ {
+  "marketId": 1012,
+  "marketLength": 2,
+  "marketName": "Over Under Full Time",
+  "playerProp": false,
+  "sportId": 10,
+  "handicap": 3.5,
+  "period": "fulltime",
+  "marketType": "totals",
+  "outcomes": [
+   {
+    "outcomeId": 1012,
+    "outcomeName": "Over"
+   },
+   {
+    "outcomeId": 1013,
+    "outcomeName": "Under"
+   }
+  ]
+ },
+ {
+  "marketId": 1088,
+  "marketLength": 2,
+  "marketName": "Over Under Full Time",
+  "playerProp": false,
+  "sportId": 10,
+  "handicap": 2.25,
+  "period": "fulltime",
+  "marketType": "totals",
+  "outcomes": [
+   {
+    "outcomeId": 1088,
+    "outcomeName": "Over"
+   },
+   {
+    "outcomeId": 1089,
+    "outcomeName": "Under"
+   }
+  ]
+ },
+ {
+  "marketId": 111,
+  "marketLength": 2,
+  "marketName": "Moneyline",
+  "playerProp": false,
+  "sportId": 11,
+  "handicap": 0,
+  "period": "result",
+  "marketType": "moneyline",
+  "outcomes": [
+   {
+    "outcomeId": 111,
+    "outcomeName": "1"
+   },
+   {
+    "outcomeId": 112,
+    "outcomeName": "2"
+   }
+  ]
+ }
+]

@@ -28,6 +28,9 @@ class EngineSettings(BaseModel):
     #: If non-empty, only these bookmakers are used.
     bookmaker_allow: list[str] = Field(default_factory=list)
     bookmaker_deny: list[str] = Field(default_factory=list)
+    #: Totals at whole lines (2.0) refund both legs on a push: risk-free but not a sure profit.
+    #: Quarter lines (2.25, 2.75) settle half-win/half-refund and are always rejected.
+    allow_whole_lines: bool = False
 
     @field_validator("commissions")
     @classmethod
@@ -83,6 +86,14 @@ class OddsPapiSettings(BaseModel):
     fixtures_window_hours: int = 47
     #: Reuse the stored fixture list if it is younger than this.
     fixture_cache_hours: float = 12
+    #: Only fetch odds for fixtures that kick off within this many hours.
+    scan_horizon_hours: float = 24
+    #: Where the /v4/markets catalogue is cached (fetched once, 1 request).
+    markets_cache_path: Path = Path("data/oddspapi_markets.json")
+    #: Which period to use per market type, so different periods never mix.
+    market_periods: dict[str, str] = Field(
+        default_factory=lambda: {"1x2": "fulltime", "moneyline": "result", "totals": "fulltime"}
+    )
     #: Hard cap on /odds calls per scan (null = budget decides).
     max_fixtures_per_scan: int | None = None
     #: Only used by the per_bookmaker strategy: one call per bookmaker.

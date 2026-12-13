@@ -256,3 +256,18 @@ def test_quote_model_validation():
     with pytest.raises(ValueError):
         q(ev, H, 1.0, "a")  # odds must be > 1
     assert isinstance(q(ev, H, 2.0, "a"), OddsQuote)
+
+
+def test_totals_line_rules():
+    ev = make_event()
+
+    def arb_at(line, **kw):
+        quotes = [q(ev, OV, 2.1, "a", Market.TOTALS, line), q(ev, UN, 2.1, "b", Market.TOTALS, line)]
+        return engine.find_arbitrage(quotes, settings(**kw), NOW)
+
+    assert arb_at(2.5)
+    assert arb_at(2.25) == []          # quarter line
+    assert arb_at(2.75) == []
+    assert arb_at(2.0) == []           # whole line off by default
+    assert arb_at(2.0, allow_whole_lines=True)
+    assert arb_at(2.75, allow_whole_lines=True) == []

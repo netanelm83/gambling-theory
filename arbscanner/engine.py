@@ -88,6 +88,18 @@ def bookmaker_allowed(bookmaker: str, settings: EngineSettings) -> bool:
     return bookmaker not in settings.bookmaker_deny
 
 
+def line_allowed(q: OddsQuote, settings: EngineSettings) -> bool:
+    """Totals: half lines always; whole lines only if allowed; quarter lines never."""
+    if q.market is not Market.TOTALS or q.line is None:
+        return True
+    quarters = round(q.line * 4)
+    if abs(q.line * 4 - quarters) > 1e-9 or quarters % 2 == 1:
+        return False  # x.25 / x.75 (or not a multiple of 0.25 at all)
+    if quarters % 4 == 0:
+        return settings.allow_whole_lines
+    return True
+
+
 def filter_quotes(
     quotes: Iterable[OddsQuote], settings: EngineSettings, now: datetime
 ) -> list[OddsQuote]:
@@ -96,6 +108,7 @@ def filter_quotes(
     * events that already started (pre-match only in v1)
     * quotes older than ``max_quote_age_minutes``
     * bookmakers outside the allow list or on the deny list
+    * totals lines that do not settle as a plain two-way bet (see ``line_allowed``)
     """
     max_age = timedelta(minutes=settings.max_quote_age_minutes)
     kept = []
@@ -105,6 +118,8 @@ def filter_quotes(
         if now - q.last_update_utc > max_age:
             continue
         if not bookmaker_allowed(q.bookmaker, settings):
+            continue
+        if not line_allowed(q, settings):
             continue
         kept.append(q)
     return kept

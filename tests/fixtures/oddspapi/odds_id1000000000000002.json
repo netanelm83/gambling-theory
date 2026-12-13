@@ -1,0 +1,552 @@
+{
+ "fixtureId": "id1000000000000002",
+ "participant1Id": 923,
+ "participant2Id": 889,
+ "sportId": 10,
+ "tournamentId": 8,
+ "seasonId": 130281,
+ "statusId": 0,
+ "hasOdds": true,
+ "startTime": "{{now+5h}}",
+ "trueStartTime": null,
+ "trueEndTime": null,
+ "updatedAt": "{{now-2d}}",
+ "statusName": "Pre-Game",
+ "participant1Name": "Real Betis",
+ "participant1ShortName": "Real",
+ "participant1Abbr": "REA",
+ "participant2Name": "Sevilla FC",
+ "participant2ShortName": "Sevilla",
+ "participant2Abbr": "SEV",
+ "sportName": "Soccer",
+ "tournamentSlug": "laliga",
+ "categorySlug": "spain",
+ "categoryName": "Spain",
+ "tournamentName": "LaLiga",
+ "bookmakerOdds": {
+  "pinnacle+30": {
+   "bookmakerIsActive": true,
+   "bookmakerFixtureId": "b",
+   "fixturePath": null,
+   "suspended": false,
+   "markets": {
+    "101": {
+     "bookmakerMarketId": "m",
+     "marketActive": true,
+     "outcomes": {
+      "101": {
+       "players": {
+        "0": {
+         "active": true,
+         "betslip": null,
+         "bookmakerOutcomeId": "x",
+         "bookmakerChangedAt": "{{now-25m}}",
+         "changedAt": "{{now-25m}}",
+         "limit": 500,
+         "playerName": null,
+         "price": 2.6,
+         "priceAmerican": "0",
+         "priceFractional": "0",
+         "mainLine": false,
+         "exchangeMeta": null
+        }
+       }
+      },
+      "102": {
+       "players": {
+        "0": {
+         "active": true,
+         "betslip": null,
+         "bookmakerOutcomeId": "x",
+         "bookmakerChangedAt": "{{now-25m}}",
+         "changedAt": "{{now-25m}}",
+         "limit": 500,
+         "playerName": null,
+         "price": 3.3,
+         "priceAmerican": "0",
+         "priceFractional": "0",
+         "mainLine": false,
+         "exchangeMeta": null
+        }
+       }
+      },
+      "103": {
+       "players": {
+        "0": {
+         "active": true,
+         "betslip": null,
+         "bookmakerOutcomeId": "x",
+         "bookmakerChangedAt": "{{now-25m}}",
+         "changedAt": "{{now-25m}}",
+         "limit": 500,
+         "playerName": null,
+         "price": 2.8,
+         "priceAmerican": "0",
+         "priceFractional": "0",
+         "mainLine": false,
+         "exchangeMeta": null
+        }
+       }
+      }
+     }
+    },
+    "1010": {
+     "bookmakerMarketId": "m",
+     "marketActive": true,
+     "outcomes": {
+      "1010": {
+       "players": {
+        "0": {
+         "active": true,
+         "betslip": null,
+         "bookmakerOutcomeId": "x",
+         "bookmakerChangedAt": "{{now-25m}}",
+         "changedAt": "{{now-25m}}",
+         "limit": 500,
+         "playerName": null,
+         "price": 1.98,
+         "priceAmerican": "0",
+         "priceFractional": "0",
+         "mainLine": false,
+         "exchangeMeta": null
+        }
+       }
+      },
+      "1011": {
+       "players": {
+        "0": {
+         "active": true,
+         "betslip": null,
+         "bookmakerOutcomeId": "x",
+         "bookmakerChangedAt": "{{now-25m}}",
+         "changedAt": "{{now-25m}}",
+         "limit": 500,
+         "playerName": null,
+         "price": 1.9,
+         "priceAmerican": "0",
+         "priceFractional": "0",
+         "mainLine": false,
+         "exchangeMeta": null
+        }
+       }
+      }
+     }
+    },
+    "1012": {
+     "bookmakerMarketId": "m",
+     "marketActive": true,
+     "outcomes": {
+      "1012": {
+       "players": {
+        "0": {
+         "active": true,
+         "betslip": null,
+         "bookmakerOutcomeId": "x",
+         "bookmakerChangedAt": "{{now-25m}}",
+         "changedAt": "{{now-25m}}",
+         "limit": 500,
+         "playerName": null,
+         "price": 3.1,
+         "priceAmerican": "0",
+         "priceFractional": "0",
+         "mainLine": false,
+         "exchangeMeta": null
+        }
+       }
+      },
+      "1013": {
+       "players": {
+        "0": {
+         "active": true,
+         "betslip": null,
+         "bookmakerOutcomeId": "x",
+         "bookmakerChangedAt": "{{now-25m}}",
+         "changedAt": "{{now-25m}}",
+         "limit": 500,
+         "playerName": null,
+         "price": 1.38,
+         "priceAmerican": "0",
+         "priceFractional": "0",
+         "mainLine": false,
+         "exchangeMeta": null
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "betfair-ex": {
+   "bookmakerIsActive": true,
+   "bookmakerFixtureId": "b",
+   "fixturePath": null,
+   "suspended": false,
+   "markets": {
+    "101": {
+     "bookmakerMarketId": "m",
+     "marketActive": true,
+     "outcomes": {
+      "101": {
+       "players": {
+        "0": {
+         "active": true,
+         "betslip": null,
+         "bookmakerOutcomeId": "x",
+         "bookmakerChangedAt": "{{now-25m}}",
+         "changedAt": "{{now-25m}}",
+         "limit": 500,
+         "playerName": null,
+         "price": 2.66,
+         "priceAmerican": "0",
+         "priceFractional": "0",
+         "mainLine": false,
+         "exchangeMeta": null
+        }
+       }
+      },
+      "102": {
+       "players": {
+        "0": {
+         "active": true,
+         "betslip": null,
+         "bookmakerOutcomeId": "x",
+         "bookmakerChangedAt": "{{now-25m}}",
+         "changedAt": "{{now-25m}}",
+         "limit": 500,
+         "playerName": null,
+         "price": 3.35,
+         "priceAmerican": "0",
+         "priceFractional": "0",
+         "mainLine": false,
+         "exchangeMeta": null
+        }
+       }
+      },
+      "103": {
+       "players": {
+        "0": {
+         "active": true,
+         "betslip": null,
+         "bookmakerOutcomeId": "x",
+         "bookmakerChangedAt": "{{now-25m}}",
+         "changedAt": "{{now-25m}}",
+         "limit": 500,
+         "playerName": null,
+         "price": 2.86,
+         "priceAmerican": "0",
+         "priceFractional": "0",
+         "mainLine": false,
+         "exchangeMeta": null
+        }
+       }
+      }
+     }
+    },
+    "1010": {
+     "bookmakerMarketId": "m",
+     "marketActive": true,
+     "outcomes": {
+      "1010": {
+       "players": {
+        "0": {
+         "active": true,
+         "betslip": null,
+         "bookmakerOutcomeId": "x",
+         "bookmakerChangedAt": "{{now-25m}}",
+         "changedAt": "{{now-25m}}",
+         "limit": 500,
+         "playerName": null,
+         "price": 2.1,
+         "priceAmerican": "0",
+         "priceFractional": "0",
+         "mainLine": false,
+         "exchangeMeta": null
+        }
+       }
+      },
+      "1011": {
+       "players": {
+        "0": {
+         "active": true,
+         "betslip": null,
+         "bookmakerOutcomeId": "x",
+         "bookmakerChangedAt": "{{now-25m}}",
+         "changedAt": "{{now-25m}}",
+         "limit": 500,
+         "playerName": null,
+         "price": 1.86,
+         "priceAmerican": "0",
+         "priceFractional": "0",
+         "mainLine": false,
+         "exchangeMeta": null
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "marathonbet": {
+   "bookmakerIsActive": true,
+   "bookmakerFixtureId": "b",
+   "fixturePath": null,
+   "suspended": false,
+   "markets": {
+    "101": {
+     "bookmakerMarketId": "m",
+     "marketActive": true,
+     "outcomes": {
+      "101": {
+       "players": {
+        "0": {
+         "active": true,
+         "betslip": null,
+         "bookmakerOutcomeId": "x",
+         "bookmakerChangedAt": "{{now-25m}}",
+         "changedAt": "{{now-25m}}",
+         "limit": 500,
+         "playerName": null,
+         "price": 2.55,
+         "priceAmerican": "0",
+         "priceFractional": "0",
+         "mainLine": false,
+         "exchangeMeta": null
+        }
+       }
+      },
+      "102": {
+       "players": {
+        "0": {
+         "active": true,
+         "betslip": null,
+         "bookmakerOutcomeId": "x",
+         "bookmakerChangedAt": "{{now-25m}}",
+         "changedAt": "{{now-25m}}",
+         "limit": 500,
+         "playerName": null,
+         "price": 3.25,
+         "priceAmerican": "0",
+         "priceFractional": "0",
+         "mainLine": false,
+         "exchangeMeta": null
+        }
+       }
+      },
+      "103": {
+       "players": {
+        "0": {
+         "active": true,
+         "betslip": null,
+         "bookmakerOutcomeId": "x",
+         "bookmakerChangedAt": "{{now-25m}}",
+         "changedAt": "{{now-25m}}",
+         "limit": 500,
+         "playerName": null,
+         "price": 2.75,
+         "priceAmerican": "0",
+         "priceFractional": "0",
+         "mainLine": false,
+         "exchangeMeta": null
+        }
+       }
+      }
+     }
+    },
+    "1010": {
+     "bookmakerMarketId": "m",
+     "marketActive": true,
+     "outcomes": {
+      "1010": {
+       "players": {
+        "0": {
+         "active": true,
+         "betslip": null,
+         "bookmakerOutcomeId": "x",
+         "bookmakerChangedAt": "{{now-25m}}",
+         "changedAt": "{{now-25m}}",
+         "limit": 500,
+         "playerName": null,
+         "price": 1.9,
+         "priceAmerican": "0",
+         "priceFractional": "0",
+         "mainLine": false,
+         "exchangeMeta": null
+        }
+       }
+      },
+      "1011": {
+       "players": {
+        "0": {
+         "active": true,
+         "betslip": null,
+         "bookmakerOutcomeId": "x",
+         "bookmakerChangedAt": "{{now-25m}}",
+         "changedAt": "{{now-25m}}",
+         "limit": 500,
+         "playerName": null,
+         "price": 2.08,
+         "priceAmerican": "0",
+         "priceFractional": "0",
+         "mainLine": false,
+         "exchangeMeta": null
+        }
+       }
+      }
+     }
+    },
+    "1012": {
+     "bookmakerMarketId": "m",
+     "marketActive": true,
+     "outcomes": {
+      "1012": {
+       "players": {
+        "0": {
+         "active": true,
+         "betslip": null,
+         "bookmakerOutcomeId": "x",
+         "bookmakerChangedAt": "{{now-25m}}",
+         "changedAt": "{{now-25m}}",
+         "limit": 500,
+         "playerName": null,
+         "price": 3.0,
+         "priceAmerican": "0",
+         "priceFractional": "0",
+         "mainLine": false,
+         "exchangeMeta": null
+        }
+       }
+      },
+      "1013": {
+       "players": {
+        "0": {
+         "active": true,
+         "betslip": null,
+         "bookmakerOutcomeId": "x",
+         "bookmakerChangedAt": "{{now-25m}}",
+         "changedAt": "{{now-25m}}",
+         "limit": 500,
+         "playerName": null,
+         "price": 1.4,
+         "priceAmerican": "0",
+         "priceFractional": "0",
+         "mainLine": false,
+         "exchangeMeta": null
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "betway": {
+   "bookmakerIsActive": true,
+   "bookmakerFixtureId": "b",
+   "fixturePath": null,
+   "suspended": false,
+   "markets": {
+    "101": {
+     "bookmakerMarketId": "m",
+     "marketActive": true,
+     "outcomes": {
+      "101": {
+       "players": {
+        "0": {
+         "active": true,
+         "betslip": null,
+         "bookmakerOutcomeId": "x",
+         "bookmakerChangedAt": "{{now-25m}}",
+         "changedAt": "{{now-25m}}",
+         "limit": 500,
+         "playerName": null,
+         "price": 2.5,
+         "priceAmerican": "0",
+         "priceFractional": "0",
+         "mainLine": false,
+         "exchangeMeta": null
+        }
+       }
+      },
+      "102": {
+       "players": {
+        "0": {
+         "active": true,
+         "betslip": null,
+         "bookmakerOutcomeId": "x",
+         "bookmakerChangedAt": "{{now-25m}}",
+         "changedAt": "{{now-25m}}",
+         "limit": 500,
+         "playerName": null,
+         "price": 3.2,
+         "priceAmerican": "0",
+         "priceFractional": "0",
+         "mainLine": false,
+         "exchangeMeta": null
+        }
+       }
+      },
+      "103": {
+       "players": {
+        "0": {
+         "active": true,
+         "betslip": null,
+         "bookmakerOutcomeId": "x",
+         "bookmakerChangedAt": "{{now-25m}}",
+         "changedAt": "{{now-25m}}",
+         "limit": 500,
+         "playerName": null,
+         "price": 2.7,
+         "priceAmerican": "0",
+         "priceFractional": "0",
+         "mainLine": false,
+         "exchangeMeta": null
+        }
+       }
+      }
+     }
+    },
+    "1010": {
+     "bookmakerMarketId": "m",
+     "marketActive": true,
+     "outcomes": {
+      "1010": {
+       "players": {
+        "0": {
+         "active": true,
+         "betslip": null,
+         "bookmakerOutcomeId": "x",
+         "bookmakerChangedAt": "{{now-25m}}",
+         "changedAt": "{{now-25m}}",
+         "limit": 500,
+         "playerName": null,
+         "price": 1.95,
+         "priceAmerican": "0",
+         "priceFractional": "0",
+         "mainLine": false,
+         "exchangeMeta": null
+        }
+       }
+      },
+      "1011": {
+       "players": {
+        "0": {
+         "active": true,
+         "betslip": null,
+         "bookmakerOutcomeId": "x",
+         "bookmakerChangedAt": "{{now-25m}}",
+         "changedAt": "{{now-25m}}",
+         "limit": 500,
+         "playerName": null,
+         "price": 1.85,
+         "priceAmerican": "0",
+         "priceFractional": "0",
+         "mainLine": false,
+         "exchangeMeta": null
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

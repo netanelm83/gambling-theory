@@ -1,0 +1,96 @@
+{
+ "fixtureId": "id1000000000000005",
+ "participant1Id": 661,
+ "participant2Id": 514,
+ "sportId": 10,
+ "tournamentId": 23,
+ "seasonId": 130281,
+ "statusId": 0,
+ "hasOdds": true,
+ "startTime": "{{now+30h}}",
+ "trueStartTime": null,
+ "trueEndTime": null,
+ "updatedAt": "{{now-2d}}",
+ "statusName": "Pre-Game",
+ "participant1Name": "AC Milan",
+ "participant1ShortName": "AC",
+ "participant1Abbr": "AC ",
+ "participant2Name": "Inter",
+ "participant2ShortName": "Inter",
+ "participant2Abbr": "INT",
+ "sportName": "Soccer",
+ "tournamentSlug": "serie-a",
+ "categorySlug": "italy",
+ "categoryName": "Italy",
+ "tournamentName": "Serie A",
+ "bookmakerOdds": {
+  "pinnacle+30": {
+   "bookmakerIsActive": true,
+   "bookmakerFixtureId": "b",
+   "fixturePath": null,
+   "suspended": false,
+   "markets": {
+    "101": {
+     "bookmakerMarketId": "m",
+     "marketActive": true,
+     "outcomes": {
+      "101": {
+       "players": {
+        "0": {
+         "active": true,
+         "betslip": null,
+         "bookmakerOutcomeId": "x",
+         "bookmakerChangedAt": "{{now-25m}}",
+         "changedAt": "{{now-25m}}",
+         "limit": 500,
+         "playerName": null,
+         "price": 2.1,
+         "priceAmerican": "0",
+         "priceFractional": "0",
+         "mainLine": false,
+         "exchangeMeta": null
+        }
+       }
+      },
+      "102": {
+       "players": {
+        "0": {
+         "active": true,
+         "betslip": null,
+         "bookmakerOutcomeId": "x",
+         "bookmakerChangedAt": "{{now-25m}}",
+         "changedAt": "{{now-25m}}",
+         "limit": 500,
+         "playerName": null,
+         "price": 3.4,
+         "priceAmerican": "0",
+         "priceFractional": "0",
+         "mainLine": false,
+         "exchangeMeta": null
+        }
+       }
+      },
+      "103": {
+       "players": {
+        "0": {
+         "active": true,
+         "betslip": null,
+         "bookmakerOutcomeId": "x",
+         "bookmakerChangedAt": "{{now-25m}}",
+         "changedAt": "{{now-25m}}",
+         "limit": 500,
+         "playerName": null,
+         "price": 3.6,
+         "priceAmerican": "0",
+         "priceFractional": "0",
+         "mainLine": false,
+         "exchangeMeta": null
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}
