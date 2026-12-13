@@ -1,0 +1,102 @@
+name: scan
+
+# Scheduled odds scans. The SQLite database and the reports live on the `data` branch,
+# so `main` only ever holds code.
+#
+# GitHub cron is in UTC. Israel is UTC+2 in winter (IST) and UTC+3 in summer (IDT,
+# late March to late October). Keep these lines in sync with `schedule:` in config.yaml:
+# the quota manager divides the remaining budget by the slots still to come.
+on:
+  schedule:
+    - cron: "30 10 * * 6,0"   # Sat+Sun 10:30 UTC = 12:30 Israel winter / 13:30 summer
+    - cron: "30 15 * * 6,0"   # Sat+Sun 15:30 UTC = 17:30 Israel winter / 18:30 summer
+    - cron: "0 17 * * 3"      # Wed 17:00 UTC = 19:00 Israel winter / 20:00 summer (Champions League)
+  workflow_dispatch:
+    inputs:
+      provider:
+        description: "oddspapi, theoddsapi or all"
+        default: "all"
+        required: false
+      mock:
+        description: "Use recorded fixtures (no quota)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+# Never let two runs write the data branch at the same time.
+concurrency:
+  group: data-branch
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: |
+          pip install -r requirements.txt
+          pip install -e . --no-deps
+
+      - name: Check out the data branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin data >/dev/null; then
+            git fetch --depth 1 origin data:refs/remotes/origin/data
+            git worktree add -B data ../databranch origin/data
+          else
+            git worktree add --detach ../databranch
+            cd ../databranch
+            git checkout --orphan data
+            git rm -rfq .
+            printf '# data\n\nScanner database and reports, written by the scan workflow. Code lives on main.\n' > README.md
+          fi
+          mkdir -p ../databranch/data ../databranch/reports
+          cp -R ../databranch/data/. data/ 2>/dev/null || true
+          cp -R ../databranch/reports/. reports/ 2>/dev/null || true
+
+      - name: Scan
+        id: scan
+        env:
+          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+          THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          MOCK=""
+          if [ "${{ inputs.mock }}" = "true" ]; then MOCK="--mock"; fi
+          set +e
+          arb scan --provider "${{ inputs.provider || 'all' }}" $MOCK
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+          arb report --days 30 $MOCK
+          arb quota $MOCK || true
+
+      - name: Commit database and reports to the data branch
+        if: ${{ inputs.mock != true }}
+        run: |
+          rsync -a --delete --exclude mock/ data/ ../databranch/data/
+          rsync -a reports/ ../databranch/reports/
+          cd ../databranch
+          git add -A
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+          else
+            git commit -qm "scan $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push origin data
+          fi
+
+      - name: Fail if the scan failed
+        if: ${{ steps.scan.outputs.status != '0' }}
+        run: |
+          echo "arb scan exited with status ${{ steps.scan.outputs.status }} (database was still saved)"
+          exit 1
